@@ -5,6 +5,7 @@ describe('validateEnvironment', () => {
     DATABASE_URL: 'postgresql://localhost/taskdb',
     DIRECT_URL: 'postgresql://localhost/taskdb',
     CORS_ORIGIN: 'http://localhost:3000',
+    JWT_SECRET: 'a'.repeat(32),
   };
 
   it('accepts valid configuration and applies defaults', () => {
@@ -12,6 +13,7 @@ describe('validateEnvironment', () => {
       ...validConfig,
       NODE_ENV: 'development',
       PORT: 3001,
+      JWT_EXPIRES_IN: '2h',
     });
   });
 
@@ -25,5 +27,20 @@ describe('validateEnvironment', () => {
     expect(() =>
       validateEnvironment({ ...validConfig, NODE_ENV: 'staging' }),
     ).toThrow(/NODE_ENV/);
+  });
+
+  it('throws when JWT_SECRET is missing or too short', () => {
+    expect(() =>
+      validateEnvironment({ ...validConfig, JWT_SECRET: undefined }),
+    ).toThrow(/JWT_SECRET/);
+    expect(() =>
+      validateEnvironment({ ...validConfig, JWT_SECRET: 'too-short' }),
+    ).toThrow(/JWT_SECRET/);
+  });
+
+  it('throws when JWT_EXPIRES_IN is invalid', () => {
+    expect(() =>
+      validateEnvironment({ ...validConfig, JWT_EXPIRES_IN: '2 weeks' }),
+    ).toThrow(/JWT_EXPIRES_IN/);
   });
 });
