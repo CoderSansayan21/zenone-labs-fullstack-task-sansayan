@@ -18,7 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 const statusLabels: Record<TaskStatus, string> = { TODO: "To Do", IN_PROGRESS: "In Progress", COMPLETED: "Completed" };
 const blankValues: TaskFormValues = { title: "", description: null, status: "TODO", dueDate: null };
 
-export function TaskFormDialog({ open, onOpenChange, task }: { open: boolean; onOpenChange: (open: boolean) => void; task: Task | null }) {
+export function TaskFormDialog({ open, onOpenChange, task, defaultStatus = "TODO" }: { open: boolean; onOpenChange: (open: boolean) => void; task: Task | null; defaultStatus?: TaskStatus }) {
   const editing = Boolean(task);
   const create = useCreateTask();
   const update = useUpdateTask();
@@ -27,7 +27,7 @@ export function TaskFormDialog({ open, onOpenChange, task }: { open: boolean; on
   const description = useWatch({ control: form.control, name: "description" }) ?? "";
   const selectedStatus = useWatch({ control: form.control, name: "status" });
   const selectedDueDate = useWatch({ control: form.control, name: "dueDate" });
-  useEffect(() => { if (!open) return; const timer = window.setTimeout(() => { form.reset(task ? { title: task.title, description: task.description, status: task.status, dueDate: task.dueDate } : blankValues); setServerErrors([]); }, 0); return () => window.clearTimeout(timer); }, [form, open, task]);
+  useEffect(() => { if (!open) return; const timer = window.setTimeout(() => { form.reset(task ? { title: task.title, description: task.description, status: task.status, dueDate: task.dueDate } : { ...blankValues, status: defaultStatus }); setServerErrors([]); }, 0); return () => window.clearTimeout(timer); }, [defaultStatus, form, open, task]);
 
   async function submit(values: TaskFormValues) {
     setServerErrors([]);
