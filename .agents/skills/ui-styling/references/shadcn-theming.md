@@ -4,7 +4,7 @@ Theme configuration, CSS variables, dark mode, and component customization.
 
 ## Dark Mode Setup
 
-### Next.js App Router
+### Next.js App Routercd 
 
 **1. Install next-themes:**
 ```bash
