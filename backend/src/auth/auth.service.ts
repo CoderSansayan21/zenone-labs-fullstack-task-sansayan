@@ -6,7 +6,7 @@ import { RegisterDto } from './dto/register.dto.js';
 import { PublicUser, UserWithPasswordHash } from '../users/user.select.js';
 import { UsersService } from '../users/users.service.js';
 
-const PASSWORD_SALT_ROUNDS = 10;
+export const PASSWORD_SALT_ROUNDS = 10;
 const DUMMY_PASSWORD_HASH = bcrypt.hashSync(
   'taskflow-dummy-password',
   PASSWORD_SALT_ROUNDS,

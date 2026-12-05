@@ -14,6 +14,7 @@ describe('validateEnvironment', () => {
       NODE_ENV: 'development',
       PORT: 3001,
       JWT_EXPIRES_IN: '2h',
+      SEED_DEMO_DATA: false,
     });
   });
 
@@ -42,5 +43,11 @@ describe('validateEnvironment', () => {
     expect(() =>
       validateEnvironment({ ...validConfig, JWT_EXPIRES_IN: '2 weeks' }),
     ).toThrow(/JWT_EXPIRES_IN/);
+  });
+
+  it('accepts only true or false for SEED_DEMO_DATA', () => {
+    expect(validateEnvironment({ ...validConfig, SEED_DEMO_DATA: 'true' }).SEED_DEMO_DATA).toBe(true);
+    expect(validateEnvironment({ ...validConfig, SEED_DEMO_DATA: 'false' }).SEED_DEMO_DATA).toBe(false);
+    expect(() => validateEnvironment({ ...validConfig, SEED_DEMO_DATA: 'yes' })).toThrow(/SEED_DEMO_DATA/);
   });
 });

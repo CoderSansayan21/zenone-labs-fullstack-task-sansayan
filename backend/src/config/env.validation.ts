@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { plainToInstance, Transform, Type } from 'class-transformer';
 import {
   IsIn,
+  IsBoolean,
   IsInt,
   IsString,
   IsNotEmpty,
@@ -41,6 +42,15 @@ export class EnvironmentVariables {
     message: 'JWT_EXPIRES_IN must match the format <number><s|m|h|d>',
   })
   JWT_EXPIRES_IN = '2h';
+
+  @Transform(({ value }) => {
+    if (value === undefined) return false;
+    if (value === 'true' || value === true) return true;
+    if (value === 'false' || value === false) return false;
+    return value;
+  })
+  @IsBoolean()
+  SEED_DEMO_DATA = false;
 }
 
 export function validateEnvironment(config: Record<string, unknown>) {
