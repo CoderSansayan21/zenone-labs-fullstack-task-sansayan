@@ -1,0 +1,4 @@
+import { ClipboardList } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export function TaskEmptyState({ filtered, onAction }: { filtered: boolean; onAction: () => void }) { return <div className="rounded-card border border-dashed border-border bg-surface p-8 text-center sm:p-12"><ClipboardList aria-hidden="true" className="mx-auto size-10 text-primary" /><h2 className="mt-4 text-xl font-semibold">{filtered ? "No tasks match these filters" : "No tasks yet"}</h2><p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">{filtered ? "Try clearing a filter or changing your search." : "Create a task to start turning open loops into clear next steps."}</p><Button className="mt-6" onClick={onAction}>{filtered ? "Clear filters" : "Create your first task"}</Button></div>; }

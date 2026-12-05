@@ -20,3 +20,29 @@ export type ApiErrorBody = {
   path: string;
   timestamp: string;
 };
+
+export type TaskStatus = "TODO" | "IN_PROGRESS" | "COMPLETED";
+
+export type Task = {
+  id: string;
+  title: string;
+  description: string | null;
+  status: TaskStatus;
+  dueDate: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ListTasksParams = {
+  status?: TaskStatus;
+  search?: string;
+  page: number;
+  limit: number;
+  sortBy: "createdAt" | "dueDate" | "title";
+  order: "asc" | "desc";
+};
+
+export type TaskListResponse = {
+  data: Task[];
+  meta: { total: number; page: number; limit: number; totalPages: number };
+};

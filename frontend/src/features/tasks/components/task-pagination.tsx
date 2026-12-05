@@ -1,0 +1,4 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export function TaskPagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (page: number) => void }) { if (totalPages <= 1) return null; return <nav aria-label="Task pages" className="flex items-center justify-center gap-3"><Button variant="secondary" size="icon" disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="Previous page"><ChevronLeft aria-hidden="true" className="size-4" /></Button><span className="text-sm text-muted-foreground" aria-live="polite">Page {page} of {totalPages}</span><Button variant="secondary" size="icon" disabled={page >= totalPages} onClick={() => onChange(page + 1)} aria-label="Next page"><ChevronRight aria-hidden="true" className="size-4" /></Button></nav>; }
