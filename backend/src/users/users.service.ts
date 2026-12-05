@@ -1,7 +1,12 @@
 import { ConflictException, Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { publicUserSelect, PublicUser } from './user.select.js';
+import {
+  publicUserSelect,
+  PublicUser,
+  userWithPasswordHashSelect,
+  UserWithPasswordHash,
+} from './user.select.js';
 
 type CreateUserInput = {
   name: string;
@@ -29,5 +34,20 @@ export class UsersService {
 
       throw error;
     }
+  }
+
+  async findById(id: string): Promise<PublicUser | null> {
+    return this.prisma.user.findUnique({
+      where: { id },
+      select: publicUserSelect,
+    });
+  }
+
+  // Only AuthService may call this method; passwordHash must never leave AuthService.
+  async findByEmailWithHash(email: string): Promise<UserWithPasswordHash | null> {
+    return this.prisma.user.findUnique({
+      where: { email },
+      select: userWithPasswordHashSelect,
+    });
   }
 }
