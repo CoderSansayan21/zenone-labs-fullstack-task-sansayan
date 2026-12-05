@@ -7,6 +7,7 @@ function queryString(params: ListTasksParams): string {
   if (params.search) search.set("search", params.search);
   search.set("page", String(params.page)); search.set("limit", String(params.limit));
   search.set("sortBy", params.sortBy); search.set("order", params.order);
+  if (params.scope === "all") search.set("scope", "all");
   return search.toString();
 }
 

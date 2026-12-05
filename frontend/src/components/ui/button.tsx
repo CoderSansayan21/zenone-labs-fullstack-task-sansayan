@@ -29,8 +29,7 @@ export function Button({ className, variant, size, asChild = false, loading = fa
   const Comp = asChild ? Slot : "button";
   return (
     <Comp className={cn(buttonVariants({ variant, size }), className)} disabled={disabled || loading} {...props}>
-      {loading ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" /> : null}
-      {children}
+      {asChild ? children : <>{loading ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" /> : null}{children}</>}
     </Comp>
   );
 }

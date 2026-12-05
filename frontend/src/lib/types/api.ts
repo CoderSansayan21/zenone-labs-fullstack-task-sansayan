@@ -31,6 +31,7 @@ export type Task = {
   dueDate: string | null;
   createdAt: string;
   updatedAt: string;
+  owner?: { id: string; name: string; email: string };
 };
 
 export type ListTasksParams = {
@@ -40,6 +41,7 @@ export type ListTasksParams = {
   limit: number;
   sortBy: "createdAt" | "dueDate" | "title";
   order: "asc" | "desc";
+  scope: "mine" | "all";
 };
 
 export type TaskListResponse = {
