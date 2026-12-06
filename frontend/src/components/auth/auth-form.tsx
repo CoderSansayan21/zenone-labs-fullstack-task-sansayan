@@ -51,10 +51,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
   const passwordError = errors.password?.message;
   return (
-    <Card>
+    <Card className="border-border/80 bg-surface/95 shadow-[0_30px_80px_-38px_rgb(15_58_54_/_0.55)] backdrop-blur">
       <CardHeader className="text-center">
-        <div className="mx-auto mb-2 flex size-11 items-center justify-center rounded-control bg-primary text-primary-foreground"><span aria-hidden="true" className="text-lg font-bold">T</span></div><p className="text-sm font-semibold text-primary">TaskFlow</p>
-        <CardTitle>{isRegister ? "Create your account" : "Welcome back"}</CardTitle>
+        <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-[0.9rem] bg-primary text-primary-foreground shadow-lg shadow-primary/20"><span aria-hidden="true" className="text-lg font-bold">T</span></div><p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">TaskFlow</p>
+        <CardTitle className="mt-2 text-[1.7rem] tracking-tight">{isRegister ? "Create your account" : "Welcome back"}</CardTitle>
         <CardDescription>{isRegister ? "Start organizing your work with TaskFlow." : "Sign in to continue to your tasks."}</CardDescription>
       </CardHeader>
       <CardContent>

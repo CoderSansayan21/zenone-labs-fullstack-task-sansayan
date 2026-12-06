@@ -3,13 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f7faf9; --foreground: #102a2a; --surface: #ffffff; --surface-raised: #ffffff; --surface-muted: #e9f2f0;
+  --background: #f4f8f7; --foreground: #102a2a; --surface: #ffffff; --surface-raised: #ffffff; --surface-muted: #e7f0ee;
   --primary: #0f766e; --primary-foreground: #ffffff; --primary-soft: #ccfbf1; --accent: #c2410c; --accent-foreground: #ffffff;
   --border: #c7ded9; --muted-foreground: #466260; --success: #166534; --success-soft: #dcfce7; --warning: #854d0e;
   --warning-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2; --info: #1d4ed8; --info-soft: #dbeafe;
   --status-todo: #475569; --status-todo-soft: #e2e8f0; --status-progress: #0f766e; --status-progress-soft: #ccfbf1;
   --status-completed: #166534; --status-completed-soft: #dcfce7; --overdue: #b91c1c; --overdue-soft: #fee2e2;
-  --ring: #0f766e; --shadow-card: 0 16px 36px -28px rgb(15 118 110 / 0.45); --shadow-focus: 0 0 0 4px rgb(15 118 110 / 0.2);
+  --ring: #0f766e; --shadow-card: 0 18px 42px -30px rgb(15 58 54 / 0.42); --shadow-focus: 0 0 0 4px rgb(15 118 110 / 0.2);
 }
 
 .dark {
@@ -33,6 +33,9 @@
 
 @keyframes status-pulse { 50% { opacity: 0.45; } }
 * { border-color: var(--border); }
-body { background: var(--background); color: var(--foreground); font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html { background: var(--background); }
+body { background: radial-gradient(circle at 92% -8%, rgb(204 251 241 / 0.7), transparent 27rem), var(--background); color: var(--foreground); font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+::selection { background: var(--primary-soft); color: var(--foreground); }
+:where(button, a, input, textarea, [role="combobox"]) { touch-action: manipulation; }
 :focus-visible { outline: none; box-shadow: var(--shadow-focus); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }

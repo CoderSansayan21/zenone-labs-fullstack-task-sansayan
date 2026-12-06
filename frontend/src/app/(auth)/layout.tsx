@@ -10,5 +10,5 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   const { status } = useAuth();
   useEffect(() => { if (status === "authenticated") router.replace("/tasks"); }, [router, status]);
   if (status === "loading" || status === "authenticated") return <RouteSkeleton />;
-  return <main className="flex min-h-dvh items-center justify-center bg-background px-5 py-8 sm:px-8"><div className="w-full max-w-md">{children}</div></main>;
+  return <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-background px-5 py-8 sm:px-8"><div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 size-96 rounded-full bg-primary-soft/60 blur-3xl" /><div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-24 size-[28rem] rounded-full bg-orange-100/70 blur-3xl dark:bg-orange-950/20" /><div className="relative w-full max-w-md">{children}</div></main>;
 }
